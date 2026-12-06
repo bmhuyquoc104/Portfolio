@@ -1,6 +1,7 @@
 import styled from "styled-components";
 import Section from "../Section/Section";
-import { ABOUT, SKILL_GROUPS } from "../../data/site";
+import ExternalLink from "../ExternalLink/ExternalLink";
+import { ABOUT, DOTFILES_URL, SKILL_GROUPS } from "../../data/site";
 
 const Skills = styled.dl`
   margin-top: 2rem;
@@ -37,6 +38,9 @@ function About() {
         {ABOUT.map((text) => (
           <p key={text}>{text}</p>
         ))}
+        <p>
+          <ExternalLink href={DOTFILES_URL}>My dev setup</ExternalLink>
+        </p>
       </Paragraphs>
       <Skills>
         {SKILL_GROUPS.map(({ title, items }) => (
