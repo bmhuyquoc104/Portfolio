@@ -22,10 +22,10 @@ export const NAV_SECTIONS = [
 ];
 
 export const ABOUT = {
-  before: "I work mostly in the terminal (Neovim, tmux, fish; ",
-  link: "my setup is on GitHub",
+  before: "I work mostly in the terminal with Neovim, tmux and fish, and you can ",
+  link: "find my setup on GitHub",
   href: "https://github.com/bmhuyquoc104/.daily_dev_config",
-  after: "), use AI tools to move faster, and keep learning from new tech and books.",
+  after: ". I use AI tools to move faster and keep learning from new tech and books.",
 };
 
 export const PROJECTS_INTRO =
