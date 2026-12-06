@@ -22,8 +22,8 @@ export const NAV_SECTIONS = [
 ];
 
 export const ABOUT = {
-  before: "I use Vim, btw, and you can ",
-  link: "find my setup on GitHub",
+  before: "I use Vim, btw, and you can find my setup on ",
+  link: "GitHub",
   href: "https://github.com/bmhuyquoc104/.daily_dev_config",
   after: ". AI tools help me move faster, and I keep learning from new tech and books.",
 };
