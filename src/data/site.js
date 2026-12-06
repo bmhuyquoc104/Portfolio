@@ -21,9 +21,12 @@ export const NAV_SECTIONS = [
   { id: "projects", label: "Projects" },
 ];
 
-export const ABOUT = [
-  "I work mostly in the terminal (Neovim, tmux, fish; my setup is on GitHub), use AI tools to move faster, and keep learning from new tech and books.",
-];
+export const ABOUT = {
+  before: "I use Vim, btw, and you can find my setup on ",
+  link: "GitHub",
+  href: "https://github.com/bmhuyquoc104/.daily_dev_config",
+  after: ". AI tools help me move faster, and I keep learning from new tech and books.",
+};
 
 export const PROJECTS_INTRO =
   "Side projects I build outside work to learn and experiment. My work is under Experience.";
