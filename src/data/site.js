@@ -21,11 +21,12 @@ export const NAV_SECTIONS = [
   { id: "projects", label: "Projects" },
 ];
 
-export const DOTFILES_URL = "https://github.com/bmhuyquoc104/.daily_dev_config";
-
-export const ABOUT = [
-  "I work mostly in the terminal (Neovim, tmux, fish; my setup is on GitHub), use AI tools to move faster, and keep learning from new tech and books.",
-];
+export const ABOUT = {
+  before: "I work mostly in the terminal (Neovim, tmux, fish; ",
+  link: "my setup is on GitHub",
+  href: "https://github.com/bmhuyquoc104/.daily_dev_config",
+  after: "), use AI tools to move faster, and keep learning from new tech and books.",
+};
 
 export const PROJECTS_INTRO =
   "Side projects I build outside work to learn and experiment. My work is under Experience.";

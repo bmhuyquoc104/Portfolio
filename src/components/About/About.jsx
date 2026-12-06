@@ -1,7 +1,7 @@
 import styled from "styled-components";
 import Section from "../Section/Section";
 import ExternalLink from "../ExternalLink/ExternalLink";
-import { ABOUT, DOTFILES_URL, SKILL_GROUPS } from "../../data/site";
+import { ABOUT, SKILL_GROUPS } from "../../data/site";
 
 const Skills = styled.dl`
   margin-top: 2rem;
@@ -26,22 +26,27 @@ const Skills = styled.dl`
   }
 `;
 
-const Paragraphs = styled.div`
-  display: grid;
-  gap: 1rem;
+// Underline keeps the link recognisable without relying on colour alone.
+const Intro = styled.p`
+  a {
+    text-decoration: underline;
+    text-decoration-color: var(--clr-muted);
+    text-underline-offset: 0.2em;
+  }
+  a:hover,
+  a:focus-visible {
+    text-decoration-color: currentColor;
+  }
 `;
 
 function About() {
   return (
     <Section id="about" title="About">
-      <Paragraphs>
-        {ABOUT.map((text) => (
-          <p key={text}>{text}</p>
-        ))}
-        <p>
-          <ExternalLink href={DOTFILES_URL}>My dev setup</ExternalLink>
-        </p>
-      </Paragraphs>
+      <Intro>
+        {ABOUT.before}
+        <ExternalLink href={ABOUT.href}>{ABOUT.link}</ExternalLink>
+        {ABOUT.after}
+      </Intro>
       <Skills>
         {SKILL_GROUPS.map(({ title, items }) => (
           <div key={title}>
