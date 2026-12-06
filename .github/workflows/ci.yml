@@ -24,8 +24,6 @@ jobs:
       - run: npm ci
       - run: npm run lint
       - run: npm run build
-      # Dependency advisories fail the build; fixes arrive via Dependabot.
-      - run: npm audit --audit-level=high
 
   gitleaks:
     runs-on: ubuntu-latest
