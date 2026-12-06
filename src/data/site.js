@@ -22,7 +22,7 @@ export const NAV_SECTIONS = [
 ];
 
 export const ABOUT = {
-  before: "I work mostly in the terminal with Neovim, tmux and fish, and you can ",
+  before: "I like to research and work in the terminal with Vim, and you can ",
   link: "find my setup on GitHub",
   href: "https://github.com/bmhuyquoc104/.daily_dev_config",
   after: ". I use AI tools to move faster and keep learning from new tech and books.",
