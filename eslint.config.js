@@ -17,4 +17,8 @@ export default [
       "no-unused-vars": ["error", { varsIgnorePattern: "^[A-Z_]" }],
     },
   },
+  {
+    files: ["netlify/edge-functions/**/*.js"],
+    languageOptions: { globals: { ...globals.browser, Deno: "readonly" } },
+  },
 ];
