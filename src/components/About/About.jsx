@@ -1,7 +1,7 @@
 import styled from "styled-components";
 import Section from "../Section/Section";
 import ExternalLink from "../ExternalLink/ExternalLink";
-import { ABOUT, SKILL_GROUPS } from "../../data/site";
+import { ABOUT, SECTIONS, SKILL_GROUPS } from "../../data/site";
 
 const Skills = styled.dl`
   margin-top: 2rem;
@@ -41,7 +41,7 @@ const Intro = styled.p`
 
 function About() {
   return (
-    <Section id="about" title="About">
+    <Section id={SECTIONS.about.id} title={SECTIONS.about.label}>
       <Intro>
         {ABOUT.before}
         <ExternalLink href={ABOUT.href}>{ABOUT.link}</ExternalLink>

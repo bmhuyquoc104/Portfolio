@@ -1,4 +1,15 @@
-import { imageResource } from "../assets/imageResource";
+import InvoiceProject from "../assets/images/invoice_project.webp";
+import JobWebsiteImage from "../assets/images/job_website.webp";
+import ShoppingifyImage from "../assets/images/shoppingify_website.webp";
+import SneakerWebsiteImage from "../assets/images/sneaker_website.webp";
+import InteractiveWebsiteImage from "../assets/images/Interactive_comment_website.webp";
+import CrowdFundWebsiteImage from "../assets/images/crowdfund_website.webp";
+import AmbrosiaAppImage from "../assets/images/ambrosia_app.webp";
+import DaredevilAppImage from "../assets/images/daredevil_app.webp";
+import ChinesePokerAppImage from "../assets/images/chinese_poker_app.webp";
+import UniversalAppImage from "../assets/images/universal_app.webp";
+import HotelAppImage from "../assets/images/hotel_app.webp";
+import JobScoutImage from "../assets/images/job_scout.webp";
 
 const projects = {
   web: [
@@ -9,7 +20,7 @@ const projects = {
       description:
         "Scrapes six job boards daily into PostgreSQL and shows open jobs and visa-sponsorship stats for six countries.",
       technologies: ["Python", "FastAPI", "PostgreSQL", "React", "AI Agents"],
-      image: `${imageResource.JobScoutImage}`,
+      image: JobScoutImage,
       repo: "https://github.com/bmhuyquoc104/job_scout",
       // The free-tier backend sleeps, so the demo can sit blank for ~30s on a cold start.
       demo: "https://job-scout-xi-eight.vercel.app",
@@ -25,7 +36,7 @@ const projects = {
         "Express",
         "MongoDB",
       ],
-      image: `${imageResource.InvoiceProject}`,
+      image: InvoiceProject,
       website: "https://bmhuyquoc-invoice-website.netlify.app/",
       repo: "https://github.com/bmhuyquoc104/Invoice-website",
     },
@@ -38,7 +49,7 @@ const projects = {
         "JavaScript",
         "Styled Components",
       ],
-      image: `${imageResource.HotelAppImage}`,
+      image: HotelAppImage,
       website: "https://theprincessofarenacamranhhome.netlify.app/",
       repo: "https://github.com/bmhuyquoc104/Hotel-Booking-Website",
     },
@@ -54,7 +65,7 @@ const projects = {
         "Express",
         "MongoDB",
       ],
-      image: `${imageResource.ShoppingifyImage}`,
+      image: ShoppingifyImage,
       website: "https://bmhuyquoc104-shoppingify.netlify.app/",
       repo: "https://github.com/bmhuyquoc104/shoppingify",
     },
@@ -69,7 +80,7 @@ const projects = {
         "Redux Toolkit",
         "ExpressJS",
       ],
-      image: `${imageResource.JobWebsiteImage}`,
+      image: JobWebsiteImage,
       website: "https://bmhuyquoc104.github.io/client/",
       repo: "https://github.com/bmhuyquoc104/jobs-listing-website",
     },
@@ -78,7 +89,7 @@ const projects = {
       name: "Sneaker",
       description: "Beautiful thumbnail for display sneaker product.",
       technologies: ["React", "Styled Components"],
-      image: `${imageResource.SneakerWebsiteImage}`,
+      image: SneakerWebsiteImage,
       website: "https://bmhuyquoc104.github.io/e-commerce/",
       repo: "https://github.com/bmhuyquoc104/e-commerce",
     },
@@ -87,7 +98,7 @@ const projects = {
       name: "Bamboo Monitor Riser",
       description: "A gorgeous and expertly built monitor.",
       technologies: ["React", "Styled Components"],
-      image: `${imageResource.CrowdFundWebsiteImage}`,
+      image: CrowdFundWebsiteImage,
       website: "https://bmhuyquoc104.github.io/react-crowd-funding-website/",
       repo: "https://github.com/bmhuyquoc104/react-crowd-funding-website",
     },
@@ -96,7 +107,7 @@ const projects = {
       name: "Interactive Comment",
       description: "Interactive comments in social website",
       technologies: ["React", "Styled Components", "React Hook Form"],
-      image: `${imageResource.InteractiveWebsiteImage}`,
+      image: InteractiveWebsiteImage,
       website: "https://bmhuyquoc104.github.io/react-interactive-comments/",
       repo: "https://github.com/bmhuyquoc104/react-interactive-comments",
     },
@@ -107,7 +118,7 @@ const projects = {
       name: "Universal",
       description: "Find your cinema and book the ticket!",
       technologies: ["Java", "Firebase"],
-      image: `${imageResource.UniversalAppImage}`,
+      image: UniversalAppImage,
       repo: "https://github.com/bmhuyquoc104/android_cinema_management",
     },
     {
@@ -116,7 +127,7 @@ const projects = {
       name: "Ambrosia",
       description: "Explore all restaurants near you!",
       technologies: ["SwiftUI", "Firebase", "Swift"],
-      image: `${imageResource.AmbrosiaAppImage}`,
+      image: AmbrosiaAppImage,
       repo: "https://github.com/bmhuyquoc104/Ambrosia",
     },
     {
@@ -124,7 +135,7 @@ const projects = {
       name: "Chinese Poker",
       description: "Improve your logical skill by playing chinese poker game!",
       technologies: ["SwiftUI", "Swift"],
-      image: `${imageResource.ChinesePokerAppImage}`,
+      image: ChinesePokerAppImage,
       repo: "https://github.com/bmhuyquoc104/ChinesePoker2",
     },
     {
@@ -132,7 +143,7 @@ const projects = {
       name: "Daredevil's Profile",
       description: "All you to need to know about Daredevil is here! ",
       technologies: ["SwiftUI", "Swift"],
-      image: `${imageResource.DaredevilAppImage}`,
+      image: DaredevilAppImage,
       repo: "https://github.com/bmhuyquoc104/Daredevil-App",
     },
   ],
@@ -140,10 +151,11 @@ const projects = {
 
 const withKind = (kind) => (project) => ({ ...project, kind });
 
-const grouped = {
-  web: projects.web.map(withKind("web")),
-  mobile: projects.mobile.map(withKind("mobile")),
-};
+export const allProjects = [
+  ...projects.web.map(withKind("web")),
+  ...projects.mobile.map(withKind("mobile")),
+];
 
-export const allProjects = [...grouped.web, ...grouped.mobile];
-export default grouped;
+export const featuredProjects = allProjects
+  .filter((project) => project.featured)
+  .sort((a, b) => a.featured - b.featured);

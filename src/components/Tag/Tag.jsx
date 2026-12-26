@@ -11,15 +11,21 @@ const TagStyled = styled.li`
   background-color: color-mix(in srgb, var(--clr-tag) 14%, transparent);
 `;
 
-function Tag({ children }) {
-  return <TagStyled>{children}</TagStyled>;
-}
-
-export const TagList = styled.ul`
+const List = styled.ul`
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem;
   margin-top: 1rem;
 `;
 
-export default Tag;
+function TagList({ tags }) {
+  return (
+    <List aria-label="Technologies">
+      {tags.map((tag) => (
+        <TagStyled key={tag}>{tag}</TagStyled>
+      ))}
+    </List>
+  );
+}
+
+export default TagList;

@@ -1,16 +1,12 @@
 import styled from "styled-components";
 import { m } from "motion/react";
 import ExternalLink from "../ExternalLink/ExternalLink";
-import Tag, { TagList } from "../Tag/Tag";
-import { ItemList } from "../Section/parts";
+import TagList from "../Tag/Tag";
+import { ItemList, entryRow } from "../Section/parts";
 
 const Item = styled(m.li)`
-  display: grid;
-  gap: 0.75rem;
-  @media (min-width: 640px) {
-    grid-template-columns: 9.5rem 1fr;
-    gap: 1.5rem;
-  }
+  ${entryRow}
+  gap: 0.75rem; /* wider than the shared row: a thumbnail sits above the text on mobile */
   .thumb {
     justify-self: start;
     align-self: start; /* don't stretch to the row height */
@@ -34,11 +30,6 @@ const Item = styled(m.li)`
     width: auto;
     max-width: 100%;
     max-height: 11rem;
-  }
-  h3 {
-    font-size: 1rem;
-    font-weight: 500;
-    color: var(--clr-text);
   }
   p {
     margin-top: 0.5rem;
@@ -72,11 +63,7 @@ function ProjectList({ projects }) {
                 <ExternalLink href={demo}>Live demo</ExternalLink>
               </p>
             )}
-            <TagList aria-label="Technologies">
-              {technologies.map((tech) => (
-                <Tag key={tech}>{tech}</Tag>
-              ))}
-            </TagList>
+            <TagList tags={technologies} />
           </div>
         </Item>
       ))}

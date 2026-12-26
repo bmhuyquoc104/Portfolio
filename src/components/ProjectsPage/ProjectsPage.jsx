@@ -3,7 +3,7 @@ import styled from "styled-components";
 import ProjectList from "../Projects/ProjectList";
 import Footer from "../Footer/Footer";
 import { allProjects } from "../../data/projects";
-import { NAME, PROJECTS_INTRO } from "../../data/site";
+import { NAME, PROJECTS_INTRO, SECTIONS } from "../../data/site";
 import { Intro } from "../Section/parts";
 import { FiArrowLeft } from "react-icons/fi";
 
@@ -43,7 +43,7 @@ function ProjectsPage() {
 
   return (
     <Page id="main" tabIndex={-1}>
-      <a className="back" href="/#projects">
+      <a className="back" href={`/#${SECTIONS.projects.id}`}>
         <FiArrowLeft aria-hidden="true" />
         {NAME}
       </a>

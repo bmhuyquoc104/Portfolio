@@ -2,13 +2,9 @@ import styled from "styled-components";
 import Section from "../Section/Section";
 import ProjectList from "./ProjectList";
 import { Intro } from "../Section/parts";
-import { allProjects } from "../../data/projects";
-import { PROJECTS_INTRO } from "../../data/site";
+import { allProjects, featuredProjects } from "../../data/projects";
+import { PROJECTS_INTRO, SECTIONS } from "../../data/site";
 import { FiArrowRight } from "react-icons/fi";
-
-const featured = allProjects
-  .filter((project) => project.featured)
-  .sort((a, b) => a.featured - b.featured);
 
 const AllLink = styled.a`
   display: inline-flex;
@@ -32,9 +28,9 @@ const AllLink = styled.a`
 
 function Projects() {
   return (
-    <Section id="projects" title="Personal projects">
+    <Section id={SECTIONS.projects.id} title="Personal projects">
       <Intro>{PROJECTS_INTRO}</Intro>
-      <ProjectList projects={featured} />
+      <ProjectList projects={featuredProjects} />
       <AllLink href="/projects">
         View all {allProjects.length} projects
         <FiArrowRight aria-hidden="true" />
