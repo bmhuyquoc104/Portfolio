@@ -14,12 +14,13 @@ export const SOCIAL_LINKS = [
   { name: "Email", href: `mailto:${EMAIL}`, Icon: FaEnvelope },
 ];
 
-// ids must match the <section id> of each block.
-export const NAV_SECTIONS = [
-  { id: "about", label: "About" },
-  { id: "experience", label: "Experience" },
-  { id: "projects", label: "Projects" },
-];
+// One source for section ids: the sidebar nav and each <Section> both read it.
+export const SECTIONS = {
+  about: { id: "about", label: "About" },
+  experience: { id: "experience", label: "Experience" },
+  projects: { id: "projects", label: "Projects" },
+};
+export const NAV_SECTIONS = Object.values(SECTIONS);
 
 export const ABOUT = {
   before: "I use Vim, btw, and you can find my setup on ",

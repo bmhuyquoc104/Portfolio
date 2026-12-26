@@ -1,18 +1,13 @@
 import styled from "styled-components";
 import Section from "../Section/Section";
-import { ItemList } from "../Section/parts";
+import { ItemList, entryRow } from "../Section/parts";
 import ExternalLink from "../ExternalLink/ExternalLink";
-import Tag, { TagList } from "../Tag/Tag";
+import TagList from "../Tag/Tag";
 import experiences from "../../data/experience";
-import { EDUCATION } from "../../data/site";
+import { EDUCATION, SECTIONS } from "../../data/site";
 
 const Item = styled.li`
-  display: grid;
-  gap: 0.5rem;
-  @media (min-width: 640px) {
-    grid-template-columns: 9.5rem 1fr;
-    gap: 1.5rem;
-  }
+  ${entryRow}
   .period {
     padding-top: 0.25rem;
     font-family: var(--font-mono);
@@ -20,10 +15,7 @@ const Item = styled.li`
     color: var(--clr-date);
   }
   h3 {
-    font-size: 1rem;
-    font-weight: 500;
     line-height: 1.4;
-    color: var(--clr-text);
   }
   .bullets {
     display: grid;
@@ -43,7 +35,7 @@ const Education = styled(ItemList)`
 
 function Experience() {
   return (
-    <Section id="experience" title="Experience">
+    <Section id={SECTIONS.experience.id} title={SECTIONS.experience.label}>
       <ItemList>
         {experiences.map(({ period, title, company, link, bullets, skills }) => (
           <Item key={company}>
@@ -57,11 +49,7 @@ function Experience() {
                   <li key={bullet}>{bullet}</li>
                 ))}
               </ul>
-              <TagList aria-label="Technologies">
-                {skills.map((skill) => (
-                  <Tag key={skill}>{skill}</Tag>
-                ))}
-              </TagList>
+              <TagList tags={skills} />
             </div>
           </Item>
         ))}
